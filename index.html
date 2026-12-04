@@ -1,29 +1,532 @@
-<html>
+<!DOCTYPE html>
+<html lang="id">
 <head>
-  <title>Web</title>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Latest compiled and minified CSS -->
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-
-  <!-- jQuery library -->
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-
-  <!-- Popper JS -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
-
-  <!-- Latest compiled JavaScript -->
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-  
-  <script src="index.js"></script>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Kuis Interaktif: Rancangan Bangunan Jaringan (30 Soal)</title>
+<style>
+:root{color-scheme:light;--bg:#f1f5f9;--surface:#fff;--surface-2:#f8fafc;--border:#e2e8f0;--border-strong:#cbd5e1;--text:#0f172a;--text-muted:#475569;--text-light:#64748b;--primary:#2563eb;--primary-hover:#1d4ed8;--primary-soft:#eff6ff;--primary-border:#bfdbfe;--success:#16a34a;--success-soft:#f0fdf4;--success-border:#bbf7d0;--danger:#dc2626;--danger-soft:#fef2f2;--danger-border:#fecaca;--warning:#d97706;--warning-soft:#fffbeb;--warning-border:#fde68a;--off:#cbd5e1;--shadow:0 4px 16px rgba(15,23,42,.08);--r:14px;--rs:10px}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1220;--surface:#111a2e;--surface-2:#16213a;--border:#24304d;--border-strong:#34436a;--text:#e2e8f0;--text-muted:#a8b4c8;--text-light:#8593ab;--primary:#3b82f6;--primary-hover:#2563eb;--primary-soft:#14213f;--primary-border:#25427a;--success:#22c55e;--success-soft:#0f2a1c;--success-border:#1d5a37;--danger:#f87171;--danger-soft:#2d1519;--danger-border:#6b2430;--warning:#fbbf24;--warning-soft:#2b2210;--warning-border:#6b5316;--off:#3a4868;--shadow:0 4px 16px rgba(0,0,0,.4)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(48px + env(safe-area-inset-bottom,0px));transition:background .2s,color .2s}
+.container{max-width:820px;margin:0 auto}
+.hidden{display:none!important}
+.topline{display:flex;justify-content:flex-end;margin-bottom:10px}
+.theme-btn{appearance:none;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer}
+.theme-btn:hover{border-color:var(--primary)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);padding:28px}
+@media(max-width:600px){.card{padding:20px 16px}}
+.badge{display:inline-flex;align-items:center;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:5px 12px;border-radius:999px;background:var(--primary-soft);color:var(--primary);border:1px solid var(--primary-border)}
+h1{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:12px 0 6px}
+.subtitle{color:var(--text-muted);font-size:15px;margin-bottom:24px}
+.setup-group{margin-bottom:22px;padding:18px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--rs)}
+.setup-label{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+.setup-desc{font-size:13px;color:var(--text-light);margin-bottom:12px}
+.timer-options{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:560px){.timer-options{grid-template-columns:repeat(2,1fr)}}
+.timer-btn{appearance:none;border:2px solid var(--border);background:var(--surface);color:var(--text);border-radius:var(--rs);padding:12px 10px;font-size:14px;font-weight:700;cursor:pointer;text-align:center}
+.timer-btn span{display:block;font-size:11px;font-weight:500;color:var(--text-light);margin-top:2px}
+.timer-btn:hover,.timer-btn.active{border-color:var(--primary);background:var(--primary-soft)}
+.timer-btn.active,.timer-btn.active span{color:var(--primary)}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--rs);margin-bottom:10px;cursor:pointer;user-select:none}
+.toggle-row:last-child{margin-bottom:0}
+.toggle-title{font-size:14px;font-weight:700}
+.toggle-sub{font-size:12.5px;color:var(--text-light);margin-top:2px}
+.switch{position:relative;width:48px;height:26px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:var(--off);border-radius:999px;transition:.15s}
+.slider::before{content:"";position:absolute;height:20px;width:20px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch input:checked+.slider{background:var(--primary)}
+.switch input:checked+.slider::before{transform:translateX(22px)}
+.btn{appearance:none;border:none;border-radius:var(--rs);padding:13px 20px;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:active{transform:scale(.99)}
+.btn-primary{background:var(--primary);color:#fff;width:100%;font-size:16px;padding:15px 24px}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-secondary{background:var(--surface);color:var(--text);border:1px solid var(--border-strong);padding:10px 14px;font-size:13.5px}
+.btn-secondary:hover{background:var(--surface-2)}
+.btn-secondary.next-hl{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn-success{background:var(--success);color:#fff;padding:10px 16px;font-size:13.5px}
+:root[data-theme="dark"] .btn-success{color:#052e16}
+.quiz-topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.quiz-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.q-counter{font-size:14px;font-weight:800;color:var(--primary);background:var(--primary-soft);border:1px solid var(--primary-border);padding:5px 12px;border-radius:999px}
+.answered-pill{font-size:13px;font-weight:600;color:var(--text-muted);background:var(--surface-2);border:1px solid var(--border);padding:5px 11px;border-radius:999px}
+.timer-display{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;padding:6px 13px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border-strong)}
+.timer-display.warning{background:var(--warning-soft);border-color:var(--warning-border);color:var(--warning)}
+.timer-display.critical{background:var(--danger-soft);border-color:var(--danger-border);color:var(--danger);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.65}}
+.progress-track{width:100%;height:8px;background:var(--border);border-radius:999px;overflow:hidden;margin-bottom:22px}
+.progress-fill{height:100%;background:var(--primary);width:0;transition:width .15s}
+.question-text{font-size:18px;font-weight:700;margin-bottom:18px;line-height:1.5}
+.options-list{display:flex;flex-direction:column;gap:10px}
+.option-btn{appearance:none;width:100%;text-align:left;background:var(--surface);color:var(--text);border:2px solid var(--border);border-radius:var(--rs);padding:13px 15px;display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:15px}
+.option-btn:disabled{cursor:default}
+.option-btn:hover:not(:disabled){border-color:var(--primary);background:var(--primary-soft)}
+.option-key{flex-shrink:0;width:28px;height:28px;border-radius:7px;background:var(--surface-2);border:1px solid var(--border-strong);color:var(--text-muted);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.option-btn:hover:not(:disabled) .option-key,.option-btn.selected .option-key{background:var(--primary);border-color:var(--primary);color:#fff}
+.option-btn.selected{border-color:var(--primary);background:var(--primary-soft)}
+.option-btn.correct{border-color:var(--success);background:var(--success-soft)}
+.option-btn.correct .option-key{background:var(--success);border-color:var(--success);color:#fff}
+.option-btn.wrong{border-color:var(--danger);background:var(--danger-soft)}
+.option-btn.wrong .option-key{background:var(--danger);border-color:var(--danger);color:#fff}
+.explanation-box{margin-top:16px;padding:14px 16px;border-radius:var(--rs);font-size:14px;border:1px solid var(--primary-border);background:var(--primary-soft)}
+.explanation-box.is-correct{border-color:var(--success-border);background:var(--success-soft)}
+.explanation-box.is-wrong{border-color:var(--danger-border);background:var(--danger-soft)}
+.quiz-footer{margin-top:22px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.nav-group,.quick-toggles{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip-btn{appearance:none;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text-muted);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.chip-btn.on{background:var(--primary-soft);border-color:var(--primary-border);color:var(--primary)}
+.grid-section{margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.grid-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12.5px;font-weight:700;color:var(--text-muted)}
+.num-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+@media(max-width:540px){.num-grid{grid-template-columns:repeat(6,1fr)}}
+.num-btn{appearance:none;border:1px solid var(--border-strong);background:var(--surface);color:var(--text-muted);border-radius:7px;height:34px;font-size:12.5px;font-weight:700;cursor:pointer}
+.num-btn:hover{border-color:var(--primary)}
+.num-btn.answered{background:var(--primary-soft);border-color:var(--primary-border);color:var(--primary)}
+.num-btn.is-wrong{background:var(--danger-soft);border-color:var(--danger-border);color:var(--danger)}
+.num-btn.current{background:var(--primary);border-color:var(--primary);color:#fff}
+.result-hero{text-align:center;padding:12px 0 22px;border-bottom:1px solid var(--border);margin-bottom:20px}
+.score-circle{width:116px;height:116px;border-radius:50%;margin:14px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--primary-soft);border:4px solid var(--primary);color:var(--primary)}
+.score-val{font-size:34px;font-weight:900;line-height:1}
+.score-max{font-size:12px;font-weight:700;color:var(--text-muted);margin-top:3px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+@media(max-width:560px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+.stat-box{padding:12px;border-radius:var(--rs);border:1px solid var(--border);background:var(--surface-2);text-align:center}
+.stat-num{font-size:20px;font-weight:800}
+.stat-lbl{font-size:12px;color:var(--text-light);font-weight:600}
+.result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.result-actions .btn{flex:1;min-width:180px;padding:12px 18px;font-size:14.5px}
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filter-btn{appearance:none;border:1px solid var(--border-strong);background:var(--surface);color:var(--text-muted);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer}
+.filter-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.review-list{display:flex;flex-direction:column;gap:12px}
+.review-item{border:1px solid var(--border);border-radius:var(--rs);padding:16px;background:var(--surface)}
+.rev-correct{border-left:4px solid var(--success)}
+.rev-wrong{border-left:4px solid var(--danger)}
+.rev-empty{border-left:4px solid var(--warning)}
+.review-q{font-weight:700;font-size:15px;margin-bottom:8px}
+.review-ans{font-size:13.5px;margin-bottom:4px}
+.review-exp{margin-top:8px;padding:10px 12px;border-radius:8px;background:var(--surface-2);font-size:13px;color:var(--text-muted)}
+.kbd-hint{margin-top:12px;text-align:center;font-size:12px;color:var(--text-light)}
+.nav-group .btn{flex:1 1 0;min-width:150px;height:56px;font-size:17px;border-radius:14px}
+.nav-group .btn:disabled{opacity:.45}
+:root[data-theme="dark"]{--bg:#0a0714;--surface:rgba(28,22,48,.62);--surface-2:rgba(255,255,255,.045);--border:rgba(167,139,250,.16);--border-strong:rgba(167,139,250,.3);--text:#ece9fb;--text-muted:#b4aed3;--text-light:#8f88b3;--primary:#8b5cf6;--primary-hover:#7c3aed;--primary-soft:rgba(139,92,246,.16);--primary-border:rgba(139,92,246,.42);--success:#34d399;--success-soft:rgba(52,211,153,.12);--success-border:rgba(52,211,153,.42);--danger:#fb7185;--danger-soft:rgba(251,113,133,.12);--danger-border:rgba(251,113,133,.42);--off:rgba(255,255,255,.16);--shadow:0 20px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06)}
+:root[data-theme="light"]{--bg:#f3f0ff;--surface:rgba(255,255,255,.78);--surface-2:#f7f4ff;--border:#e6e0f7;--border-strong:#d3c9ee;--primary:#7c3aed;--primary-hover:#6d28d9;--primary-soft:#f1ebff;--primary-border:#d9ccff;--shadow:0 16px 48px rgba(124,58,237,.12),inset 0 1px 0 #fff}
+body{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(620px 420px at 88% -6%,rgba(139,92,246,.3),transparent 62%),radial-gradient(520px 420px at -6% 104%,rgba(99,102,241,.22),transparent 62%)}
+.topline{justify-content:space-between;align-items:center;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;letter-spacing:-.01em}
+.logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#a78bfa,#6d4aff);box-shadow:0 0 18px rgba(139,92,246,.5)}
+.theme-btn{width:42px;height:42px;padding:0;border-radius:50%;display:grid;place-items:center;position:relative;overflow:hidden;background:var(--surface);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .2s,border-color .2s,box-shadow .2s}
+.theme-btn:hover{box-shadow:0 0 18px rgba(139,92,246,.35)}
+.theme-btn:active{transform:scale(.92)}
+.theme-btn svg{position:absolute;width:20px;height:20px;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.ico-moon{opacity:1;transform:none}.ico-sun{opacity:0;transform:rotate(-90deg) scale(.4)}
+:root[data-theme="dark"] .ico-sun{opacity:1;transform:none}
+:root[data-theme="dark"] .ico-moon{opacity:0;transform:rotate(90deg) scale(.4)}
+.theme-anim *{transition:background-color .4s,color .4s,border-color .4s!important}
+.card{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:screenIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes screenIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.question-text.enter{animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+.options-list.enter .option-btn{animation:rise .4s cubic-bezier(.2,.8,.2,1) backwards}
+.options-list.enter .option-btn:nth-child(2){animation-delay:.04s}.options-list.enter .option-btn:nth-child(3){animation-delay:.08s}.options-list.enter .option-btn:nth-child(4){animation-delay:.12s}.options-list.enter .option-btn:nth-child(5){animation-delay:.16s}
+.option-btn{transition:transform .18s,border-color .2s,background .2s,box-shadow .2s}
+.option-btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 22px rgba(139,92,246,.2)}
+.option-btn:active:not(:disabled){transform:scale(.985)}
+.option-btn.wrong{animation:shake .38s}
+.option-btn.correct{box-shadow:0 0 0 3px rgba(52,211,153,.14)}
+.explanation-box:not(.hidden){animation:rise .3s cubic-bezier(.2,.8,.2,1)}
+.btn,.chip-btn,.num-btn,.filter-btn,.timer-btn{transition:transform .15s,background .2s,border-color .2s,box-shadow .2s,filter .2s}
+.btn:active,.chip-btn:active,.num-btn:active,.timer-btn:active{transform:scale(.96)}
+.btn-primary,.filter-btn.active,.num-btn.current{background:linear-gradient(135deg,#8b5cf6,#6d4aff);border-color:transparent;color:#fff}
+.btn-primary:hover{filter:brightness(1.1);box-shadow:0 8px 26px rgba(139,92,246,.45)}
+.progress-fill{background:linear-gradient(90deg,#8b5cf6,#a78bfa);box-shadow:0 0 12px rgba(139,92,246,.6);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.num-btn.current{box-shadow:0 0 14px rgba(139,92,246,.55)}
+.score-circle{box-shadow:0 0 40px rgba(139,92,246,.35)}
+.review-item{animation:rise .35s cubic-bezier(.2,.8,.2,1) backwards}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>
+(function(){var t=null;try{t=localStorage.getItem("kuis-theme")}catch(e){}
+if(!t){t="dark"}
+document.documentElement.setAttribute("data-theme",t)})();
+</script>
 </head>
 <body>
+<div class="container">
+  <div class="topline"><div class="brand"><span class="logo"></span>Kuis Jaringan</div><button type="button" id="theme-btn" class="theme-btn" aria-label="Ganti tema"><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div>
 
-<div class="container-fluid pt-3">
-  <nav class="navbar navbar-expand-sm bg-dark navbar-dark fixed-top"></nav>
-  <div class="spinner-border text-primary"></div>
+  <div id="setup-screen" class="card">
+    <span class="badge">Latihan Ulangan • 30 Soal Lengkap</span>
+    <h1>Rancangan Bangunan Jaringan</h1>
+    <p class="subtitle">Seluruh 30 soal pilihan ganda telah digabung menjadi satu paket utuh siap dikerjakan.</p>
+
+    <div class="setup-group">
+      <span class="setup-label">Batas Waktu / Timer (Opsional)</span>
+      <p class="setup-desc">Pilih pengerjaan santai tanpa batas waktu atau gunakan penghitung waktu mundur.</p>
+      <div class="timer-options" id="timer-options">
+        <button type="button" class="timer-btn active" data-minutes="0">Tanpa Timer<span>Bebas / Santai</span></button>
+        <button type="button" class="timer-btn" data-minutes="1">1 Menit<span>Mode Kilat</span></button>
+        <button type="button" class="timer-btn" data-minutes="5">5 Menit<span>Latihan Cepat</span></button>
+        <button type="button" class="timer-btn" data-minutes="10">10 Menit<span>Simulasi Ujian</span></button>
+      </div>
+    </div>
+
+    <div class="setup-group">
+      <span class="setup-label">Pengaturan Kuis</span>
+      <p class="setup-desc">Sesuaikan perilaku soal dan perpindahan otomatis saat mengerjakan.</p>
+      <label class="toggle-row" for="opt-shuffle">
+        <div><div class="toggle-title">Acak Urutan Soal (Random)</div><div class="toggle-sub">Mengacak posisi ke-30 soal setiap kali sesi kuis dimulai</div></div>
+        <span class="switch"><input type="checkbox" id="opt-shuffle" checked /><span class="slider"></span></span>
+      </label>
+      <label class="toggle-row" for="opt-autoskip">
+        <div><div class="toggle-title">Auto-Skip Instan</div><div class="toggle-sub">Langsung berpindah ke soal berikutnya begitu jawaban dipilih</div></div>
+        <span class="switch"><input type="checkbox" id="opt-autoskip" checked /><span class="slider"></span></span>
+      </label>
+      <label class="toggle-row" for="opt-koreksi">
+        <div><div class="toggle-title">Auto Koreksi Jika Salah</div><div class="toggle-sub">Jawaban salah langsung menampilkan kunci &amp; pembahasan, lalu lanjut manual</div></div>
+        <span class="switch"><input type="checkbox" id="opt-koreksi" checked /><span class="slider"></span></span>
+      </label>
+    </div>
+
+    <button type="button" id="btn-start" class="btn btn-primary">Mulai Mengerjakan (30 Soal)</button>
+    <p class="kbd-hint">Pintasan: tombol <strong>A–E</strong> untuk menjawab, panah <strong>&larr; / &rarr;</strong> atau <strong>Enter</strong> untuk berpindah soal.</p>
+  </div>
+
+  <div id="quiz-screen" class="card hidden">
+    <div class="quiz-topbar">
+      <div class="quiz-meta">
+        <span class="q-counter" id="q-counter">Soal 1 / 30</span>
+        <span class="answered-pill" id="answered-pill">Terjawab: 0/30</span>
+      </div>
+      <div class="timer-display" id="timer-display">Waktu: Tanpa Batas</div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="question-text" id="question-text">Memuat soal...</div>
+    <div class="options-list" id="options-list"></div>
+    <div id="explanation-box" class="explanation-box hidden"></div>
+    <div class="quiz-footer">
+      <div class="nav-group">
+        <button type="button" id="btn-prev" class="btn btn-secondary">&larr; Sebelumnya</button>
+        <button type="button" id="btn-next" class="btn btn-secondary">Berikutnya &rarr;</button>
+      </div>
+      <div class="quick-toggles">
+        <button type="button" id="chip-koreksi" class="chip-btn on">Auto Koreksi: ON</button>
+        <button type="button" id="chip-autoskip" class="chip-btn on">Auto-Skip: ON</button>
+        <button type="button" id="btn-finish" class="btn btn-success">Selesai &amp; Lihat Nilai</button>
+      </div>
+    </div>
+    <div class="grid-section">
+      <div class="grid-header"><span>Navigasi Nomor Soal</span><span id="shuffle-badge">Urutan: Acak</span></div>
+      <div class="num-grid" id="num-grid"></div>
+    </div>
+  </div>
+
+  <div id="result-screen" class="card hidden">
+    <div class="result-hero">
+      <span class="badge" id="result-status-badge">Kuis Selesai</span>
+      <div class="score-circle"><div class="score-val" id="score-val">0</div><div class="score-max">dari 100</div></div>
+      <h2 id="result-headline" style="font-size:20px;font-weight:800">Hasil Evaluasi</h2>
+      <p id="result-time-note" style="font-size:13.5px;color:var(--text-muted);margin-top:4px"></p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-num" style="color:var(--success)" id="stat-correct">0</div><div class="stat-lbl">Benar</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:var(--danger)" id="stat-wrong">0</div><div class="stat-lbl">Salah</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:var(--warning)" id="stat-empty">0</div><div class="stat-lbl">Kosong</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:var(--primary)" id="stat-duration">00:00</div><div class="stat-lbl">Durasi</div></div>
+    </div>
+    <div class="result-actions">
+      <button type="button" id="btn-retry-same" class="btn btn-primary">Ulangi Kuis</button>
+      <button type="button" id="btn-back-setup" class="btn btn-secondary">Pengaturan Awal</button>
+    </div>
+    <div class="filter-bar" id="filter-bar">
+      <button type="button" class="filter-btn active" data-filter="all">Semua (30)</button>
+      <button type="button" class="filter-btn" data-filter="wrong">Salah &amp; Kosong</button>
+      <button type="button" class="filter-btn" data-filter="correct">Benar</button>
+    </div>
+    <div class="review-list" id="review-list"></div>
+  </div>
 </div>
 
+<script>
+(function () {
+"use strict";
+
+var BANK_SOAL = [
+{id:1,q:"Ciri-ciri jaringan komputer adalah sebagai berikut ini, kecuali....",options:["Berbagi pakai perangkat keras (hardware)","Berbagi pakai perangkat lunak (software)","Berbagi user (brainware)","Berbagi saluran komunikasi (internet)","Berbagi data dengan mudah."],answer:2,explanation:"Jaringan komputer bertujuan untuk berbagi pakai sumber daya berupa hardware, software, saluran komunikasi, dan data—bukan berbagi pengguna (brainware)."},
+{id:2,q:"Setiap komputer yang terhubung ke jaringan dapat bertindak baik sebagai workstation maupun server disebut jaringan ...",options:["Peer to peer","Client and server","Local Area Network","Bus","Tree"],answer:0,explanation:"Pada arsitektur jaringan Peer-to-Peer, setiap komputer memiliki kedudukan setara sehingga dapat berfungsi sebagai client (workstation) sekaligus server."},
+{id:3,q:"Salah satu tipe jaringan komputer yang umum dijumpai adalah....",options:["Star","Bus","WAN","Wireless","Client-server"],answer:4,explanation:"Tipe/arsitektur jaringan komputer secara umum terbagi menjadi Client-Server dan Peer-to-Peer. Star dan Bus merupakan topologi, WAN adalah cakupan wilayah, sedangkan Wireless adalah media transmisi."},
+{id:4,q:"... adalah sebuah perangkat untuk meneruskan Internet ke client yang terhubung dengan server.",options:["Proxy","Switch","Router","Gateway","Gatekeeper"],answer:0,explanation:"Proxy (Proxy Server) bertindak sebagai perantara yang meneruskan permintaan akses internet dari client ke server/internet serta menyediakan layanan caching dan filtering."},
+{id:5,q:"Skema desain pembangunan sebuah jaringan komputer dikenal dengan istilah....",options:["Tipe","Topologi","Geografi","Skalabilitas","Media transmisi"],answer:1,explanation:"Topologi jaringan adalah skema atau pola desain fisik maupun logis yang menghubungkan node/komputer dalam sebuah jaringan."},
+{id:6,q:"Berikut ini jenis topologi jaringan komputer, kecuali ....",options:["Star","Bus","Ring","Mesh","Three"],answer:4,explanation:"Istilah yang benar untuk topologi pohon adalah 'Tree', bukan 'Three' (angka tiga)."},
+{id:7,q:"Salah satu keuntungan jaringan komputer menggunakan topologi bus adalah ....",options:["Deteksi dan isolasi kesalahan sangat kecil","Kepadatan lalu lintas pada jalur utama","Diperlukan repeater untuk jarak jauh","Lay out kabel kompleks","Pengembangan jaringan atau penambahan workstation baru dapat dilakukan dengan mudah tanpa mengganggu workstation lain."],answer:4,explanation:"Penambahan workstation baru pada topologi bus dapat dilakukan dengan mudah melalui konektor T tanpa mengganggu workstation lain, sedangkan opsi A–D merupakan kelemahan topologi bus."},
+{id:8,q:"Kombinasi pengkabelan straight pada jaringan komputer yang sesuai dengan standart internasional adalah ....",options:["White orange – orange – white green – blue – white blue – green – white brown – brown","White orange – orange – white green – green – white blue – blue – white brown – brown","White green – green – white orange – blue – white blue – orange – white brown – brown","White orange – orange – white green – green – white blue – blue – white brown – brown","Orange – white orange – green – white green – white blue – blue – white brown – brown"],answer:0,explanation:"Susunan standar internasional TIA/EIA-568B untuk kabel straight-through adalah: Putih Oranye, Oranye, Putih Hijau, Biru, Putih Biru, Hijau, Putih Cokelat, Cokelat."},
+{id:9,q:"IP Address 126.46.5.6 termasuk dalam IP Address kelas ....",options:["A","B","C","D","E"],answer:0,explanation:"Rentang oktet pertama IP Address Kelas A adalah 1 hingga 126 (127 dicadangkan untuk loopback). Karena oktet pertamanya 126, maka termasuk Kelas A."},
+{id:10,q:"Software utiliti yang bekerja pada komputer dan didesain untuk memberikan IP Address ke komputer disebut ....",options:["DNS","Gateway","Protokol","DHCP","Ipconfig"],answer:3,explanation:"DHCP (Dynamic Host Configuration Protocol) adalah layanan yang secara otomatis memberikan/menyewakan konfigurasi IP Address kepada komputer client."},
+{id:11,q:"Perintah “PING” pada jaringan digunakan untuk hal-hal yang berikut ini, kecuali ...",options:["Menguji fungsi kirim sebuah NIC","Menguji fungsi terima sebuah NIC","Menguji kesesuaian sebuah NIC","Menguji konfigurasi TCP/IP","Menguji koneksi jaringan"],answer:2,explanation:"Perintah PING (menggunakan protokol ICMP) menguji konektivitas jaringan, konfigurasi TCP/IP, serta fungsi kirim dan terima paket pada NIC, bukan menguji kesesuaian/kompatibilitas perangkat keras NIC."},
+{id:12,q:"Untuk melihat indikasi pada konfigurasi IP yang terpasang pada komputer kita digunakan perintah ....",options:["Ping","IPConfig","Tracert","Traceroute","Nslookup"],answer:1,explanation:"Perintah 'ipconfig' pada Windows menampilkan detail konfigurasi IP Address, Subnet Mask, dan Default Gateway yang terpasang pada adapter jaringan."},
+{id:13,q:"Tipe file yang digunakan oleh linux secara umum adalah ....",options:["INF","FAT","NTFS","EXT3","FAT32"],answer:3,explanation:"EXT3 (Third Extended Filesystem) merupakan sistem berkas (file system) standar yang umum digunakan pada sistem operasi Linux, sedangkan FAT/FAT32/NTFS digunakan oleh Windows."},
+{id:14,q:"Umumnya apabila kita memiliki RAM sebesar 128 MB, maka alokasi minimal yang direkomendasikan untuk partisi linux swap adalah ....",options:["0 MB","64 MB","128 MB","256 MB","512 MB"],answer:3,explanation:"Rekomendasi klasik ukuran partisi Linux Swap untuk kapasitas RAM kecil adalah 2 kali ukuran RAM fisik: 2 × 128 MB = 256 MB."},
+{id:15,q:"Untuk mengubah urut-urutan booting sebelum melakukan instalasi sistem operasi, kita harus melakukan setting pada ....",options:["BIOS","Kernel","TCP/IP","Windows","IP address"],answer:0,explanation:"Pengaturan prioritas urutan perangkat booting (Boot Priority / Boot Order) dilakukan melalui menu BIOS/UEFI sebelum sistem operasi dijalankan."},
+{id:16,q:"Pembagian ruang dalam sebuah hardisk diistilahkan dengan ....",options:["Divisi","Partisi","Kernel","File system","Sistem Operasi"],answer:1,explanation:"Partisi (Partition) adalah pembagian ruang penyimpanan fisik pada harddisk menjadi beberapa bagian logis yang terpisah."},
+{id:17,q:"Kemampuan sistem operasi untuk menjalankan berbagai perintah dalam waktu bersamaan disebut ....",options:["Multi user","Pipelining","Threading","Multitasking","Management"],answer:3,explanation:"Multitasking adalah kemampuan sistem operasi untuk mengeksekusi beberapa proses atau program secara bersamaan."},
+{id:18,q:"Inti sebuah sistem operasi disebut ....",options:["Core","Linux","Kernel","Compiler","Windows"],answer:2,explanation:"Kernel merupakan komponen inti dari sebuah sistem operasi yang mengatur manajemen memori, proses, dan komunikasi dengan perangkat keras."},
+{id:19,q:"Sistem yang bertugas mengatur semua perangkat lunak dan keras dalam sebuah komputer sehingga dapat digunakan oleh user disebut sebagai ....",options:["Sistem Operasi","Sistem Komputer","Sistem Manajemen","Sistem Pengaturan","Sistem Operasional"],answer:0,explanation:"Sistem Operasi (Operating System) berfungsi mengelola seluruh sumber daya perangkat keras dan perangkat lunak serta menyediakan antarmuka bagi pengguna."},
+{id:20,q:"Berapa kecepatan akses data pada access point yang memiliki standar kode IEEE 802.11g ....",options:["11Mb/s","54Mb/s","108Mb/s","216Mb/s","432Mb/s"],answer:1,explanation:"Standar WiFi IEEE 802.11g beroperasi pada frekuensi 2,4 GHz dengan kecepatan transfer data maksimum sebesar 54 Mbps."},
+{id:21,q:"Berapa kecepatan akses data pada access point yang memiliki standar kode IEEE 802.11b ....",options:["11Mb/s","54Mb/s","108Mb/s","216Mb/s","432Mb/s"],answer:0,explanation:"Standar WiFi IEEE 802.11b beroperasi pada frekuensi 2,4 GHz dengan kecepatan transfer data maksimum sebesar 11 Mbps."},
+{id:22,q:"Berapa frekuensi antena pada sebuah access point (WiFi)....",options:["2.4Ghz","3.1Ghz","1.9Ghz","5.2Ghz","4.2Ghz"],answer:0,explanation:"Frekuensi standar yang paling umum digunakan pada antena Access Point WiFi (IEEE 802.11b/g/n) adalah 2,4 GHz."},
+{id:23,q:"Teks perintah untuk melihat tabel routing pada Windows adalah ....",options:["route –n","route –a","route PRINT","route –D","route -t"],answer:2,explanation:"Pada Command Prompt Windows, perintah 'route PRINT' digunakan untuk menampilkan seluruh tabel rute jaringan."},
+{id:24,q:"Teks perintah untuk memeriksa IP address yang kita miliki di Linux adalah ....",options:["config","setconfig","read config","ipconfig","ifconfig"],answer:4,explanation:"Perintah 'ifconfig' (interface configuration) digunakan di Linux/Unix untuk memeriksa maupun mengatur alamat IP pada antarmuka jaringan."},
+{id:25,q:"Teks perintah untuk memeriksa IP address yang kita miliki di Windows adalah ...",options:["config","setconfig","read config","ipconfig","ifconfig"],answer:3,explanation:"Perintah 'ipconfig' digunakan pada sistem operasi Windows untuk melihat konfigurasi IP Address pada setiap adapter jaringan."},
+{id:26,q:"Teks perintah untuk memeriksa apakah koneksi jaringan kita sudah terhubung ke depdiknas.org adalah ....",options:["ls depdiknas.org","vi depdiknas.org","cp depdiknas.org","ping depdiknas.org","install depdiknas.org"],answer:3,explanation:"Perintah 'ping depdiknas.org' mengirimkan paket ICMP Echo Request untuk menguji apakah host depdiknas.org dapat dijangkau."},
+{id:27,q:"Salah satu aplikasi proxy server di sistem operasi Linux adalah ....",options:["Squid","Postfix","Squirrel","Apache","Postgres"],answer:0,explanation:"Squid adalah aplikasi proxy server dan web cache populer di Linux. Postfix adalah mail server, SquirrelMail adalah webmail, Apache adalah web server, dan PostgreSQL adalah database."},
+{id:28,q:"Perangkat yang berfungsi mengatur pemilihan jalur terbaik untuk dilewati paket data dikenal sebagai ...",options:["Switch","Router","Web server","Proxy server","Name server"],answer:1,explanation:"Router bertugas menghubungkan jaringan yang berbeda dan menentukan jalur terbaik (routing) bagi paket data menuju tujuannya."},
+{id:29,q:"Komputer yang bertugas menyimpan informasi halaman web yang pernah diakses sebelumnya adalah ....",options:["Router","Web server","Proxy server","Name server","Database server"],answer:2,explanation:"Proxy server memiliki fitur caching yang menyimpan salinan halaman web yang pernah diakses client sehingga akses berikutnya lebih cepat dan hemat bandwidth."},
+{id:30,q:"Perangkat yang berfungsi sebagai repeater dan sekaligus concentrator dalam sebuah jaringan komputer adalah ....",options:["Hub/Switch","Server","Router","Kabel UTP","Connector"],answer:0,explanation:"Hub/Switch berfungsi sebagai titik pusat penghubung (concentrator) kabel dari berbagai node sekaligus memperkuat/meneruskan kembali sinyal (repeater)."}
+];
+
+var LETTERS = ["A","B","C","D","E"];
+var state = {selectedMinutes:0,shuffleEnabled:true,autoSkipEnabled:true,koreksiEnabled:true,questions:[],answers:[],currentIndex:0,timerInterval:null,remainingSeconds:0,elapsedSeconds:0,isFinished:false,timedOut:false,reviewFilter:"all"};
+
+function $(id){return document.getElementById(id)}
+var setupScreen=$("setup-screen"),quizScreen=$("quiz-screen"),resultScreen=$("result-screen");
+var timerOptionsEl=$("timer-options"),optShuffleEl=$("opt-shuffle"),optAutoskipEl=$("opt-autoskip"),optKoreksiEl=$("opt-koreksi");
+var qCounterEl=$("q-counter"),answeredPillEl=$("answered-pill"),timerDisplayEl=$("timer-display"),progressFillEl=$("progress-fill");
+var questionTextEl=$("question-text"),optionsListEl=$("options-list"),explanationBoxEl=$("explanation-box");
+var btnPrev=$("btn-prev"),btnNext=$("btn-next"),chipAutoskip=$("chip-autoskip"),chipKoreksi=$("chip-koreksi");
+var shuffleBadgeEl=$("shuffle-badge"),numGridEl=$("num-grid"),filterBarEl=$("filter-bar"),reviewListEl=$("review-list");
+var themeBtn=$("theme-btn");
+
+/* Tema */
+function syncThemeBtn(){
+  var dark=document.documentElement.getAttribute("data-theme")==="dark";
+  themeBtn.setAttribute("aria-label",dark?"Beralih ke terang":"Beralih ke gelap");
+}
+themeBtn.addEventListener("click",function(){
+  var next=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);document.documentElement.classList.add("theme-anim");setTimeout(function(){document.documentElement.classList.remove("theme-anim")},450);
+  try{localStorage.setItem("kuis-theme",next)}catch(e){}
+  syncThemeBtn();
+});
+syncThemeBtn();
+
+function shuffleArray(arr){var c=arr.slice();for(var i=c.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=c[i];c[i]=c[j];c[j]=t}return c}
+function formatTime(t){var s=Math.max(0,Math.floor(t)),m=Math.floor(s/60),x=s%60;return(m<10?"0":"")+m+":"+(x<10?"0":"")+x}
+function clearQuizTimer(){if(state.timerInterval!==null){clearInterval(state.timerInterval);state.timerInterval=null}}
+
+function updateTimerUI(){
+  timerDisplayEl.classList.remove("warning","critical");
+  if(state.selectedMinutes===0){timerDisplayEl.textContent="Waktu: Tanpa Batas ("+formatTime(state.elapsedSeconds)+")";return}
+  timerDisplayEl.textContent="Sisa Waktu: "+formatTime(state.remainingSeconds);
+  if(state.remainingSeconds<=15)timerDisplayEl.classList.add("critical");
+  else if(state.remainingSeconds<=60)timerDisplayEl.classList.add("warning");
+}
+function startQuizTimer(){
+  clearQuizTimer();state.elapsedSeconds=0;state.remainingSeconds=state.selectedMinutes*60;updateTimerUI();
+  state.timerInterval=setInterval(function(){
+    if(state.isFinished){clearQuizTimer();return}
+    state.elapsedSeconds+=1;
+    if(state.selectedMinutes>0){
+      state.remainingSeconds-=1;updateTimerUI();
+      if(state.remainingSeconds<=0){clearQuizTimer();finishQuiz(true)}
+    }else updateTimerUI();
+  },1000);
+}
+
+function syncChips(){
+  chipAutoskip.textContent="Auto-Skip: "+(state.autoSkipEnabled?"ON":"OFF");
+  chipAutoskip.classList.toggle("on",state.autoSkipEnabled);
+  chipKoreksi.textContent="Auto Koreksi: "+(state.koreksiEnabled?"ON":"OFF");
+  chipKoreksi.classList.toggle("on",state.koreksiEnabled);
+}
+
+function isWrong(i){var a=state.answers[i];return a!==null&&a!==state.questions[i].answer}
+/* Soal terkunci bila auto koreksi aktif dan jawaban salah sudah dikoreksi */
+function isLocked(i){return state.koreksiEnabled&&isWrong(i)}
+function shouldReveal(i){return state.answers[i]!==null&&(!state.autoSkipEnabled||isLocked(i))}
+
+function startQuiz(){
+  state.shuffleEnabled=optShuffleEl.checked;
+  state.autoSkipEnabled=optAutoskipEl.checked;
+  state.koreksiEnabled=optKoreksiEl.checked;
+  state.questions=state.shuffleEnabled?shuffleArray(BANK_SOAL):BANK_SOAL.slice();
+  state.answers=new Array(state.questions.length).fill(null);
+  state.currentIndex=0;state.lastIdx=-1;state.isFinished=false;state.timedOut=false;state.reviewFilter="all";
+  shuffleBadgeEl.textContent=state.shuffleEnabled?"Urutan: Acak (Random)":"Urutan: Berurutan (1–30)";
+  syncChips();
+  setupScreen.classList.add("hidden");resultScreen.classList.add("hidden");quizScreen.classList.remove("hidden");
+  buildNumberGrid();renderQuestion();startQuizTimer();
+}
+
+function buildNumberGrid(){
+  numGridEl.innerHTML="";
+  for(var i=0;i<state.questions.length;i++){
+    var b=document.createElement("button");b.type="button";b.className="num-btn";b.textContent=String(i+1);b.setAttribute("data-qindex",String(i));numGridEl.appendChild(b);
+  }
+}
+function updateNumberGrid(){
+  var bs=numGridEl.querySelectorAll(".num-btn");
+  for(var i=0;i<bs.length;i++){
+    bs[i].classList.remove("current","answered","is-wrong");
+    if(state.answers[i]!==null){bs[i].classList.add(state.koreksiEnabled&&isWrong(i)?"is-wrong":"answered")}
+    if(i===state.currentIndex)bs[i].classList.add("current");
+  }
+}
+function countAnswered(){var c=0;for(var i=0;i<state.answers.length;i++)if(state.answers[i]!==null)c++;return c}
+
+function renderQuestion(){
+  var total=state.questions.length,idx=state.currentIndex,item=state.questions[idx],chosen=state.answers[idx];
+  var reveal=shouldReveal(idx),locked=isLocked(idx);
+  var changed=state.lastIdx!==idx;state.lastIdx=idx;
+  questionTextEl.classList.remove("enter");optionsListEl.classList.remove("enter");
+  if(changed){void questionTextEl.offsetWidth;questionTextEl.classList.add("enter");optionsListEl.classList.add("enter")}
+  qCounterEl.textContent="Soal "+(idx+1)+" / "+total;
+  answeredPillEl.textContent="Terjawab: "+countAnswered()+"/"+total;
+  progressFillEl.style.width=(((idx+1)/total)*100)+"%";
+  questionTextEl.textContent=(idx+1)+". "+item.q;
+  optionsListEl.innerHTML="";
+
+  for(var i=0;i<item.options.length;i++){
+    var ob=document.createElement("button");ob.type="button";ob.className="option-btn";ob.setAttribute("data-opt",String(i));
+    if(locked)ob.disabled=true;
+    if(chosen!==null){
+      if(reveal){
+        if(i===item.answer)ob.classList.add("correct");
+        else if(i===chosen)ob.classList.add("wrong");
+      }else if(i===chosen)ob.classList.add("selected");
+    }
+    var k=document.createElement("span");k.className="option-key";k.textContent=LETTERS[i];
+    var t=document.createElement("span");t.textContent=item.options[i];
+    ob.appendChild(k);ob.appendChild(t);optionsListEl.appendChild(ob);
+  }
+
+  if(reveal){
+    var ok=chosen===item.answer;
+    explanationBoxEl.className="explanation-box "+(ok?"is-correct":"is-wrong");
+    explanationBoxEl.innerHTML="<strong>"+(ok?"Jawaban Benar!":"Kurang Tepat — Kunci: "+LETTERS[item.answer]+". "+item.options[item.answer])+"</strong><br>"+item.explanation;
+  }else explanationBoxEl.className="explanation-box hidden";
+
+  btnPrev.disabled=idx===0;btnPrev.style.opacity=idx===0?"0.5":"1";
+  btnNext.textContent=idx===total-1?"Selesai ✓":"Berikutnya →";
+  btnNext.classList.toggle("next-hl",locked);
+  updateNumberGrid();
+}
+
+function selectOption(optIndex){
+  if(state.isFinished)return;
+  var idx=state.currentIndex;
+  if(isLocked(idx))return;
+  state.answers[idx]=optIndex;
+  var wrongNow=optIndex!==state.questions[idx].answer;
+  if(state.koreksiEnabled&&wrongNow){renderQuestion();return}
+  if(state.autoSkipEnabled){
+    if(idx<state.questions.length-1){state.currentIndex=idx+1;renderQuestion()}
+    else finishQuiz(false);
+  }else renderQuestion();
+}
+
+function goNext(){
+  if(state.currentIndex<state.questions.length-1){state.currentIndex+=1;renderQuestion()}
+  else finishQuiz(false);
+}
+
+function finishQuiz(isTimeout){
+  state.isFinished=true;state.timedOut=Boolean(isTimeout);clearQuizTimer();
+  var total=state.questions.length,correct=0,wrong=0,empty=0;
+  for(var i=0;i<total;i++){
+    var a=state.answers[i];
+    if(a===null)empty++;else if(a===state.questions[i].answer)correct++;else wrong++;
+  }
+  var score=Math.round((correct/total)*100);
+  quizScreen.classList.add("hidden");resultScreen.classList.remove("hidden");
+  $("result-status-badge").textContent=state.timedOut?"Waktu Habis":"Kuis Selesai";
+  $("score-val").textContent=String(score);
+  $("stat-correct").textContent=String(correct);$("stat-wrong").textContent=String(wrong);$("stat-empty").textContent=String(empty);
+  $("stat-duration").textContent=formatTime(state.elapsedSeconds);
+  $("result-headline").textContent=score>=85?"Luar Biasa! Penguasaan Materi Sangat Baik":score>=70?"Bagus! Lulus Kriteria Ketuntasan":"Terus Berlatih! Pelajari Pembahasan di Bawah";
+  $("result-time-note").textContent=state.selectedMinutes>0
+    ?(state.timedOut?"Batas waktu "+state.selectedMinutes+" menit telah berakhir.":"Selesai dalam "+formatTime(state.elapsedSeconds)+" dari batas "+state.selectedMinutes+" menit.")
+    :"Mode tanpa timer • Waktu pengerjaan: "+formatTime(state.elapsedSeconds);
+  var fb=filterBarEl.querySelectorAll(".filter-btn");
+  for(var j=0;j<fb.length;j++)fb[j].classList.toggle("active",fb[j].getAttribute("data-filter")==="all");
+  state.reviewFilter="all";renderReviewList();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderReviewList(){
+  reviewListEl.innerHTML="";var shown=0;
+  for(var i=0;i<state.questions.length;i++){
+    var item=state.questions[i],ans=state.answers[i],ok=ans===item.answer,empty=ans===null;
+    if(state.reviewFilter==="correct"&&!ok)continue;
+    if(state.reviewFilter==="wrong"&&ok)continue;
+    shown++;
+    var card=document.createElement("div");
+    card.className="review-item "+(ok?"rev-correct":empty?"rev-empty":"rev-wrong");
+    var q=document.createElement("div");q.className="review-q";q.textContent=(i+1)+". "+item.q;card.appendChild(q);
+    var u=document.createElement("div");u.className="review-ans";
+    if(empty)u.innerHTML="Jawaban Anda: <strong style='color:var(--warning)'>Tidak dijawab</strong>";
+    else u.innerHTML="Jawaban Anda: <strong style='color:var(--"+(ok?"success":"danger")+")'>"+LETTERS[ans]+". "+item.options[ans]+(ok?" ✓":" ✗")+"</strong>";
+    card.appendChild(u);
+    if(!ok){
+      var kd=document.createElement("div");kd.className="review-ans";
+      kd.innerHTML="Kunci Jawaban: <strong style='color:var(--success)'>"+LETTERS[item.answer]+". "+item.options[item.answer]+"</strong>";
+      card.appendChild(kd);
+    }
+    var e=document.createElement("div");e.className="review-exp";e.innerHTML="<strong>Pembahasan:</strong> "+item.explanation;card.appendChild(e);
+    reviewListEl.appendChild(card);
+  }
+  if(shown===0){
+    var m=document.createElement("p");m.style.cssText="text-align:center;color:var(--text-light);padding:20px";
+    m.textContent="Tidak ada soal pada kategori filter ini.";reviewListEl.appendChild(m);
+  }
+}
+
+timerOptionsEl.addEventListener("click",function(e){
+  var b=e.target.closest(".timer-btn");if(!b)return;
+  var all=timerOptionsEl.querySelectorAll(".timer-btn");
+  for(var i=0;i<all.length;i++)all[i].classList.remove("active");
+  b.classList.add("active");state.selectedMinutes=parseInt(b.getAttribute("data-minutes"),10)||0;
+});
+$("btn-start").addEventListener("click",startQuiz);
+optionsListEl.addEventListener("click",function(e){
+  var b=e.target.closest(".option-btn");if(!b)return;
+  var n=parseInt(b.getAttribute("data-opt"),10);if(!isNaN(n))selectOption(n);
+});
+btnPrev.addEventListener("click",function(){if(state.currentIndex>0){state.currentIndex-=1;renderQuestion()}});
+btnNext.addEventListener("click",goNext);
+chipAutoskip.addEventListener("click",function(){
+  state.autoSkipEnabled=!state.autoSkipEnabled;optAutoskipEl.checked=state.autoSkipEnabled;syncChips();renderQuestion();
+});
+chipKoreksi.addEventListener("click",function(){
+  state.koreksiEnabled=!state.koreksiEnabled;optKoreksiEl.checked=state.koreksiEnabled;syncChips();renderQuestion();
+});
+$("btn-finish").addEventListener("click",function(){finishQuiz(false)});
+numGridEl.addEventListener("click",function(e){
+  var b=e.target.closest(".num-btn");if(!b)return;
+  var n=parseInt(b.getAttribute("data-qindex"),10);if(!isNaN(n)){state.currentIndex=n;renderQuestion()}
+});
+$("btn-retry-same").addEventListener("click",startQuiz);
+$("btn-back-setup").addEventListener("click",function(){
+  clearQuizTimer();quizScreen.classList.add("hidden");resultScreen.classList.add("hidden");setupScreen.classList.remove("hidden");
+});
+filterBarEl.addEventListener("click",function(e){
+  var b=e.target.closest(".filter-btn");if(!b)return;
+  var all=filterBarEl.querySelectorAll(".filter-btn");
+  for(var i=0;i<all.length;i++)all[i].classList.remove("active");
+  b.classList.add("active");state.reviewFilter=b.getAttribute("data-filter")||"all";renderReviewList();
+});
+document.addEventListener("keydown",function(e){
+  if(quizScreen.classList.contains("hidden")||state.isFinished)return;
+  var key=e.key.toUpperCase();
+  var map={A:0,B:1,C:2,D:3,E:4,"1":0,"2":1,"3":2,"4":3,"5":4};
+  if(Object.prototype.hasOwnProperty.call(map,key)){e.preventDefault();selectOption(map[key])}
+  else if(e.key==="ArrowLeft"){if(state.currentIndex>0){state.currentIndex-=1;renderQuestion()}}
+  else if(e.key==="ArrowRight"){if(state.currentIndex<state.questions.length-1){state.currentIndex+=1;renderQuestion()}}
+  else if(e.key==="Enter"){e.preventDefault();goNext()}
+});
+})();
+</script>
 </body>
 </html>
