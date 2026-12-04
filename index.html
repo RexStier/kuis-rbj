@@ -347,6 +347,11 @@ function isWrong(i){var a=state.answers[i];return a!==null&&a!==state.questions[
 function isLocked(i){return state.koreksiEnabled&&isWrong(i)}
 function shouldReveal(i){return state.answers[i]!==null&&(!state.autoSkipEnabled||isLocked(i))}
 
+function scrollToTopNow(){
+  window.scrollTo({top:0,left:0,behavior:"instant"});
+  document.documentElement.scrollTop=0;document.body.scrollTop=0;
+  requestAnimationFrame(function(){window.scrollTo({top:0,left:0,behavior:"instant"})});
+}
 function startQuiz(){
   state.shuffleEnabled=optShuffleEl.checked;
   state.autoSkipEnabled=optAutoskipEl.checked;
@@ -358,6 +363,7 @@ function startQuiz(){
   syncChips();
   setupScreen.classList.add("hidden");resultScreen.classList.add("hidden");quizScreen.classList.remove("hidden");
   buildNumberGrid();renderQuestion();startQuizTimer();
+  scrollToTopNow();
 }
 
 function buildNumberGrid(){
@@ -509,7 +515,7 @@ numGridEl.addEventListener("click",function(e){
 });
 $("btn-retry-same").addEventListener("click",startQuiz);
 $("btn-back-setup").addEventListener("click",function(){
-  clearQuizTimer();quizScreen.classList.add("hidden");resultScreen.classList.add("hidden");setupScreen.classList.remove("hidden");
+  clearQuizTimer();quizScreen.classList.add("hidden");resultScreen.classList.add("hidden");setupScreen.classList.remove("hidden");scrollToTopNow();
 });
 filterBarEl.addEventListener("click",function(e){
   var b=e.target.closest(".filter-btn");if(!b)return;
